@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movie Recommender</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="recommend.css" />
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <div class="logo-icon">🎬</div>
+      <div class="logo-text">Movie Recommender</div>
+    </div>
+    <div class="header-badge">AI Powered</div>
+  </header>
+
+  <section class="hero">
+    <p class="hero-eyebrow">Personalised for you</p>
+    <h1>
+      <span>Discover Your</span>
+      <em>Next Film</em>
+    </h1>
+    <p class="hero-sub">Enter a movie you love and your user ID to unlock tailored recommendations curated just for you.</p>
+
+    <form class="search-form" id="searchForm">
+      <div class="input-wrap">
+        <span class="input-icon">🎥</span>
+        <input type="text" id="movieInput" placeholder="e.g. The Dark Knight" autocomplete="off" required />
+      </div>
+      <div class="input-wrap" style="flex: 0 1 160px;">
+        <span class="input-icon">👤</span>
+        <input type="number" id="userInput" placeholder="User ID" min="1" required />
+      </div>
+      <button type="submit" class="btn-search" id="searchBtn">
+        <span>▶</span> Find Films
+      </button>
+    </form>
+  </section>
+
+  <main>
+
+    <div class="empty-state" id="emptyState">
+      <span class="empty-icon">🍿</span>
+      <h3>Your Picks Await</h3>
+      <p>Search above to see your personalised recommendations</p>
+    </div>
+
+    <div class="loading" id="loading">
+      <div class="spinner-ring"></div>
+      <p>Finding the perfect films for you…</p>
+    </div>
+
+    <div class="error-box" id="errorBox">
+      <div class="error-icon">⚠️</div>
+      <h3>Something Went Wrong</h3>
+      <p id="errorMsg">Could not fetch recommendations. Please check your inputs and try again.</p>
+    </div>
+
+    <div class="results-section" id="resultsSection">
+      <div class="section-header">
+        <h2>Recommendations</h2>
+        <span class="result-count" id="resultCount">0 films</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    Movie Recommender &mdash; Powered by <span>AI</span>
+  </footer>
+
+  <script src="recommend.js"></script>
+</body>
+</html>
